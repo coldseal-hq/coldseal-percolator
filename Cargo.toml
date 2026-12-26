@@ -2,7 +2,8 @@
 name = "coldseal-percolator"
 version = "0.1.0"
 edition = "2021"
-description = "Reference model of the Coldseal risk rules: isolated margin, haircut, funding and liquidation"
+description = "Coldseal risk rules used by the on-chain program: haircut, PnL, funding and liquidation"
+license = "Apache-2.0"
 publish = false
 
 [dependencies]

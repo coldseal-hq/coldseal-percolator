@@ -1,8 +1,9 @@
 //! The shared pool that traders trade against.
 
 use crate::haircut::payout;
-use crate::position::{notional, Position};
-use crate::{mul_div_up, RiskError, BPS, LIQUIDATION_FEE_BPS};
+use crate::position::Position;
+use crate::rules::{liquidation_fee, notional};
+use crate::RiskError;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Vault {
@@ -57,7 +58,7 @@ impl Vault {
             return Err(RiskError::Healthy);
         }
         let closed = self.close(position, price, index, owed)?;
-        let fee = mul_div_up(notional(position.size, price)?, LIQUIDATION_FEE_BPS, BPS)?.min(closed.returned);
+        let fee = liquidation_fee(notional(position.size, price)?, closed.returned)?;
         let reward = fee / 2;
         self.insurance = self.insurance.checked_add(fee - reward).ok_or(RiskError::Overflow)?;
         Ok((closed.returned - fee, reward))

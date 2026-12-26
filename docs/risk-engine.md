@@ -16,12 +16,11 @@
 | B | $30 | $16.50 |
 | C | $10 | $5.50 |
 
-## Model and on-chain program
+## On chain
 
-This crate is a model of the rules, not the code that runs on chain. The program is in [coldseal-program](https://github.com/coldseal-hq/coldseal-program). Differences:
+The [program](https://github.com/coldseal-hq/coldseal-program) calls this crate for the haircut, profit and loss, funding and liquidation. The program adds what needs accounts: partial closes, fees, several markets and token movements.
 
-- The model takes `owed` as an input. The program derives it from net profit per market side, so winners and losers on the same side offset and shares are approximate.
-- The program handles partial closes, fees and several markets.
+`owed` is supplied by the program from net profit per market side, so winners and losers on the same side offset and shares are approximate.
 
 ## Not built
 

@@ -1,5 +1,6 @@
 use coldseal_percolator::haircut::payout;
-use coldseal_percolator::position::{funding_rate, Position, Side};
+use coldseal_percolator::position::{Position, Side};
+use coldseal_percolator::rules::funding_rate;
 use coldseal_percolator::vault::Vault;
 use coldseal_percolator::{RiskError, MAINTENANCE_BPS, ONE};
 

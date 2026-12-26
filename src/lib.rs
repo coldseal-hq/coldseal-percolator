@@ -1,4 +1,7 @@
-//! Reference model of the Coldseal risk rules, with no chain dependencies.
+//! The Coldseal risk rules, with no chain dependencies.
+//!
+//! The devnet program calls `haircut` and `rules` directly. `position` and
+//! `vault` model the same rules off chain for testing.
 //!
 //! All prices, sizes and token amounts use 6 decimals.
 
@@ -6,6 +9,7 @@
 
 pub mod haircut;
 pub mod position;
+pub mod rules;
 pub mod vault;
 
 pub const ONE: u64 = 1_000_000;
