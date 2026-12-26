@@ -1,0 +1,11 @@
+[package]
+name = "coldseal-percolator"
+version = "0.1.0"
+edition = "2021"
+description = "Reference model of the Coldseal risk rules: isolated margin, haircut, funding and liquidation"
+publish = false
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
